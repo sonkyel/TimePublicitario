@@ -5,6 +5,7 @@ import { BrandMarquee } from "@/components/BrandMarquee";
 import { SectionHeader } from "@/components/Section";
 import { ServiceCard } from "@/components/ServiceCard";
 import { RealizadosPreview } from "@/components/RealizadosPreview";
+import { Testimonials } from "@/components/Testimonials";
 import { Faq } from "@/components/Faq";
 import { HomeContact } from "@/components/HomeContact";
 import { Reveal } from "@/components/Reveal";
@@ -71,6 +72,8 @@ export default function Home() {
       </section>
 
       <RealizadosPreview />
+
+      <Testimonials />
 
       <Faq />
 

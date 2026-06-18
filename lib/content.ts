@@ -162,6 +162,28 @@ export const brands = [
   "nexxt", "replica", "cocacola", "adobe-firefly",
 ];
 
+// PLACEHOLDER — reemplazar por testimonios reales del cliente (nombre, cargo/empresa y cita).
+export const testimonials = [
+  {
+    name: "María Fernández",
+    role: "Jefa de Marketing",
+    quote:
+      "Encargamos los kits para nuestra convención anual y el resultado superó lo esperado. Los acabados y el detalle del bordado hicieron que la marca luciera impecable.",
+  },
+  {
+    name: "Carlos Rojas",
+    role: "Gerente Comercial",
+    quote:
+      "Cumplieron con el plazo justo para el lanzamiento y nos asesoraron en materiales y técnica de marcado. Trato profesional de principio a fin.",
+  },
+  {
+    name: "Lucía Paredes",
+    role: "Coordinadora de Eventos",
+    quote:
+      "Personalizaron cada pieza con nuestra identidad y se notó la calidad. Nuestros invitados se llevaron un obsequio que de verdad representa a la empresa.",
+  },
+];
+
 export const anfitrionaje = {
   intro:
     "Tu marca también se representa con personas. Nuestras anfitrionas y promotoras dan la cara por tu empresa en eventos, lanzamientos y activaciones, con presentación impecable y trato profesional.",
