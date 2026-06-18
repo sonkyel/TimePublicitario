@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+:root {
+  /* Tema claro minimalista — acento negro/gris (se conservan los nombres de token) */
+  --bg: #ffffff;
+  --surface: #f6f6f5;
+  --surface-2: #ededec;
+  --line: rgba(0, 0, 0, 0.10);
+  --line-strong: rgba(0, 0, 0, 0.18);
+  --bone: #141414; /* texto principal (tinta) */
+  --muted: rgba(20, 20, 20, 0.55);
+  --gold: #141414; /* acento = tinta */
+  --gold-light: #555555; /* acento secundario = gris */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-bone: var(--bone);
+  --color-muted: var(--muted);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  background: var(--bg);
+  color: var(--bone);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #141414;
+  color: #ffffff;
+}
+
+/* Foco visible accesible (teclado) */
+:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Display tipográfico — Bricolage Grotesque, peso fuerte y tracking ajustado */
+.display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+}
+.display-light {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Eyebrow / etiqueta en mayúsculas */
+.kicker {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Heading grande — tinta sólida (minimalista) */
+.hero-heading {
+  color: var(--bone);
+}
+
+/* Acento de texto — gris medio (sin color) */
+.text-gold-gradient {
+  color: var(--gold-light);
+}
+
+/* Enlace con subrayado dorado animado */
+.link-underline {
+  position: relative;
+  transition: color 0.25s ease;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover {
+  color: var(--gold-light);
+}
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.hairline {
+  border-top: 1px solid var(--line);
+}
+
+/* Tarjeta — fondo blanco con borde sutil */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+
+/* Botón sólido — negro */
+.btn-gold {
+  background: #141414;
+  color: #ffffff;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn-gold:hover {
+  background: #333333;
+}
+
+/* Botón contorno */
+.btn-outline {
+  border: 1px solid var(--line-strong);
+  color: var(--bone);
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+.btn-outline:hover {
+  border-color: #141414;
+  background: var(--surface);
+}
+
+/* Listón cinético — firma de marca (∞) */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x var(--marquee-duration, 34s) linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Resplandor — neutralizado en tema claro */
+.gold-glow {
+  background: none;
+}
+
+/* Grano — desactivado en tema claro */
+.noise {
+  background-image: none;
+}
+
+/* Logos de clientes (blancos) invertidos a gris para fondo blanco */
+.logo-invert {
+  filter: invert(1);
+}
+
+/* Botón claro — para CTAs sobre el hero oscuro */
+.btn-light {
+  background: #ffffff;
+  color: #141414;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.btn-light:hover {
+  background: #e9e9e7;
+}
+.btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+.btn-outline-light:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Zoom lento Ken Burns para la imagen del hero */
+@keyframes ken-burns {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+.ken-burns {
+  animation: ken-burns 22s ease-in-out infinite alternate;
+}
+
+/* Indicador de scroll */
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+.scroll-cue {
+  animation: scroll-cue 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .ken-burns,
+  .scroll-cue {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
